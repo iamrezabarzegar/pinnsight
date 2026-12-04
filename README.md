@@ -1,47 +1,21 @@
 # pinnsight
 
-> Diagnose why your physics-informed neural network won't train.
+pinnsight is a Python source foundation for inspecting physics-informed neural network training. Version 0.0.1 provides a five-operation differentiation protocol and a backend detection helper.
 
-[![CI](https://github.com/bbbar60-wq/pinnsight/actions/workflows/ci.yml/badge.svg)](https://github.com/bbbar60-wq/pinnsight/actions)
-[![Version](https://img.shields.io/badge/version-0.0.1-blue)](https://github.com/bbbar60-wq/pinnsight)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+## Current interface
 
-`pinnsight` is a diagnostics and instrumentation layer for physics-informed neural networks (PINNs). You keep your framework — it tells you **why your training is failing**.
+- `Backend` declares `grad`, `jacobian`, `hvp`, `flatten`, and `to_numpy`. Concrete differentiation adapters, training hooks, diagnostics, and report generation are planned.
+- `detect_backend(model)` returns `torch` for a PyTorch module. When JAX is discoverable, it returns `jax` for a tuple starting with a callable. The tuple test is a heuristic and does not check the remaining elements. Other inputs usually raise `ValueError`. An empty tuple raises `IndexError` when JAX is discoverable.
 
-## The problem
+## Install from a source checkout
 
-Your PINN loss looks converged but the solution is physically wrong. You have no idea which of the known failure modes — loss imbalance, gradient conflict, spectral bias, causality violation — is responsible. You're debugging with print statements and intuition.
+Use Python 3.10 or later. Run these commands from the repository root.
 
-`pinnsight` fixes that.
-
-## Status
-
-**Active development — v0.0.1 (pre-release)**
-
-The library is being built in public. Follow along or contribute.
-
-## Installation
-
-```bash
-pip install pinnsight          # core (numpy + matplotlib only)
-pip install pinnsight[torch]   # with PyTorch backend
-pip install pinnsight[jax]     # with JAX backend
-pip install pinnsight[viz]     # with interactive visualizations
+```sh
+python -m pip install .
+python -c "import pinnsight; print(pinnsight.__version__)"
 ```
 
-## Citation
+The `torch` and `jax` extras install optional frameworks. The extras do not supply implementations for the five operations. To run the version smoke test, install the development extras and run `python -m pytest`.
 
-If you use `pinnsight` in your research, please cite:
-
-```bibtex
-@software{pinnsight,
-  author = {Reza},
-  title  = {pinnsight: A diagnostics and instrumentation layer for PINNs},
-  url    = {https://github.com/bbbar60-wq/pinnsight},
-  year   = {2026},
-}
-```
-
-## License
-
-Apache 2.0
+The [project report](docs/pinnsight%20-%20Project%20Report.pdf) describes the source interface and verification. Cite the project using [CITATION.cff](CITATION.cff). The source is licensed under [Apache 2.0](LICENSE).
