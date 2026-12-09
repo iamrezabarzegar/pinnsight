@@ -7,7 +7,7 @@ authors:
     given-names: "Reza"
     affiliation: "Sharif University of Technology"
 repository-code: "https://github.com/iamrezabarzegar/pinnsight"
-abstract: "pinnsight diagnoses why physics-informed neural networks fail to train — detecting loss imbalance, gradient conflict, spectral bias, and causality violations in any PyTorch or JAX training loop."
+abstract: "pinnsight is a pre-release Python package intended to become a diagnostics layer for physics-informed neural network training. Version 0.0.1 provides a runtime-checkable backend protocol with five differentiation operations and a helper that detects PyTorch modules and JAX-style (apply_fn, params) tuples. Diagnostics for loss imbalance, gradient conflict, spectral bias and causality violations are planned and not yet implemented."
 keywords:
   - physics-informed neural networks
   - PINNs

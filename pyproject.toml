@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pinnsight"
 version = "0.0.1"
-description = "Diagnose why your physics-informed neural network won't train — loss imbalance, gradient conflict, spectral bias, and causality violations — in three lines of code."
+description = "Backend protocol and framework detection for planned physics-informed neural network training diagnostics (pre-release)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
