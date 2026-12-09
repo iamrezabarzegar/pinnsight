@@ -32,7 +32,7 @@ __version__ = "0.0.1"
 from pinnsight.backends.base import Backend, detect_backend
 
 __all__ = [
-    "__version__",
     "Backend",
+    "__version__",
     "detect_backend",
 ]

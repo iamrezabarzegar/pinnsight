@@ -10,7 +10,6 @@ from typing import Any, Protocol, runtime_checkable
 
 import numpy as np
 
-
 # Type aliases — kept simple intentionally
 Params = Any       # torch nn.Module parameters or JAX pytree
 Array = Any        # torch.Tensor or jax.Array
@@ -69,10 +68,13 @@ def detect_backend(model: Any) -> str:
     except ImportError:
         pass
 
-    if importlib.util.find_spec("jax") is not None:
-        # JAX models are typically (apply_fn, params) tuples or pytrees
-        if isinstance(model, tuple) and callable(model[0]):
-            return "jax"
+    # JAX models are typically (apply_fn, params) tuples or pytrees
+    if (
+        importlib.util.find_spec("jax") is not None
+        and isinstance(model, tuple)
+        and callable(model[0])
+    ):
+        return "jax"
 
     raise ValueError(
         "Cannot detect backend from model type. "
